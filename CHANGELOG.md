@@ -6,6 +6,22 @@ All notable changes to Elayne Legal are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-29
+
+Prepared for submission to the WordPress.org theme directory.
+
+### Added
+- `theme.json` with the Legal Corporate design, so it applies on activation. Before, a new site showed Elayne's default look until the variation was picked. Preset lists keep the parent's other slugs, because a child `theme.json` replaces the parent's lists. Sites with saved styles keep them.
+- `templates/index.html` (the parent's index pattern), which Theme Check requires for the `full-site-editing` tag.
+- `readme.txt` copyright section with source and license of every bundled font and graphic; `style-variations` and other valid directory tags in both `style.css` and `readme.txt`.
+
+### Fixed
+- Site Editor: header and footer showed "Template part has been deleted or is unavailable". The parent's `"theme":"elayne"` attribute is now also retargeted in its template patterns (REST requests) and template files, not only at render time.
+- Footer copyright line shows the site title and current year instead of "2026 Legal Services Demo"; the demo-only disclaimer is now a general one.
+- Sample phone number replaced by a 555 placeholder.
+- Theme URI pointed to a page that does not exist; it is now the GitHub repository. `law-firm` and `legal` are not valid directory tags and are gone from `readme.txt`.
+- Eight unused images in `patterns/images/legal/` (two photos, six icons) are gone. No pattern used them, and Elayne still ships the same files.
+
 ## [1.1.1] - 2026-11-26
 
 ### Changed

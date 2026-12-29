@@ -82,7 +82,7 @@
 
 <!-- wp:list {"className":"legal-corporate-footer-list","fontSize":"x-small"} -->
 <ul class="wp-block-list legal-corporate-footer-list has-x-small-font-size"><!-- wp:list-item -->
-<li><a href="tel:+31202103138"><?php esc_html_e( '+31 20 210 31 38', 'elayne-legal' ); ?></a></li>
+<li><a href="tel:+31205550110"><?php esc_html_e( '+31 20 555 01 10', 'elayne-legal' ); ?></a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -98,11 +98,11 @@
 
 <!-- wp:group {"align":"wide","className":"legal-corporate-footer-bottom","style":{"spacing":{"padding":{"top":"var:preset|spacing|small"},"blockGap":"var:preset|spacing|small"}},"fontSize":"xx-small","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide legal-corporate-footer-bottom has-xx-small-font-size" style="padding-top:var(--wp--preset--spacing--small)"><!-- wp:paragraph {"fontSize":"xx-small"} -->
-<p class="has-xx-small-font-size"><?php esc_html_e( '© 2026 Legal Services Demo · Powered by WordPress and Elayne', 'elayne-legal' ); ?></p>
+<p class="has-xx-small-font-size"><?php echo esc_html( sprintf( /* translators: %1$s: year, %2$s: site title */ __( '© %1$s %2$s · Powered by WordPress and Elayne', 'elayne-legal' ), wp_date( 'Y' ), get_bloginfo( 'name' ) ) ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"fontSize":"xx-small"} -->
-<p class="has-xx-small-font-size"><?php esc_html_e( 'Demo content. Nothing here constitutes legal advice.', 'elayne-legal' ); ?></p>
+<p class="has-xx-small-font-size"><?php esc_html_e( 'Information on this site is general and is not legal advice.', 'elayne-legal' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></footer>
 <!-- /wp:group -->

@@ -47,7 +47,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"legal-office-value","textColor":"main-accent","fontSize":"x-small"} -->
-<p class="legal-office-value has-main-accent-color has-text-color has-x-small-font-size"><?php esc_html_e( '+31 20 210 31 38', 'elayne-legal' ); ?></p>
+<p class="legal-office-value has-main-accent-color has-text-color has-x-small-font-size"><?php esc_html_e( '+31 20 555 01 10', 'elayne-legal' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"legal-office-label","textColor":"primary","fontSize":"x-small"} -->

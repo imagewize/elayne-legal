@@ -12,7 +12,13 @@ Results: `composer lint` / `composer wpcs:scan` / `composer check` (pt-cli) clea
 - Login is at the **base** URL like all subsites; pointing `WP_URL` at `http://demo.imagewize.test/legal` also works.
 - Recipe: `tools/scripts/sentinel-local-admin.sh demo.imagewize.com` (resets local-only `admin`, writes `~/.config/wp-sentinel/demo.imagewize.com-local.pass`), plus `wp option update admin_email_lifespan 4102444800 --path=web/wp --url=http://demo.imagewize.test/legal` in the VM (the script only sets it on the main site), then from a scratch dir with a `.env` (`WP_URL=http://demo.imagewize.test/legal`, `WP_USER=admin`, `WP_PASS=<pass file contents>`): `~/code/elayne-legal/node_modules/.bin/sentinel ~/code/elayne-legal/patterns/`. Read the pass file with `fs.readFileSync` inside scripts — never put it in a shell command line.
 
+### Sentinel needs a super admin on multisite
+
+A plain subsite administrator has no `unfiltered_html` on multisite, so WordPress filters the markup on save and Sentinel reports false `content_mismatch` errors (`id` moved after `class`, `/>` turned into `>`). Checked Dec 29, 2026: the same five patterns fail as subsite admin and pass as super admin. Do not "fix" the patterns.
+
 ### Site Editor on the child theme: template parts show "unavailable" in the canvas
+
+**Fixed in 1.2.0** by `retarget_template_parts_in_patterns()` and `retarget_template_parts_in_templates()` in `functions.php`. Background:
 
 Parent templates hard-code `"theme":"elayne"` on their `core/template-part` blocks. Under the child stylesheet the editor's REST fetch (`/wp-json/wp/v2/template-parts/elayne//header`) 404s, so the Site Editor canvas shows "Template part has been deleted or is unavailable: header" (and footer) — the 404s are the only console errors. The **front end is fine**: the `render_block_data` rewrite in `functions.php` retargets the attribute to the active stylesheet at render time (verified: header/footer render, zero "unavailable" markers on all 4 pages). Still 0 invalid blocks and no JS warnings, so this is cosmetic in the editor, not a validation failure. Re-test after each Elayne release (already noted in CLAUDE.md).
 

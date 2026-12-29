@@ -40,7 +40,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"primary","fontFamily":"serif","fontSize":"base"} -->
-<p class="has-primary-color has-text-color has-serif-font-family has-base-font-size"><?php esc_html_e( '+31 20 210 31 38', 'elayne-legal' ); ?></p>
+<p class="has-primary-color has-text-color has-serif-font-family has-base-font-size"><?php esc_html_e( '+31 20 555 01 10', 'elayne-legal' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"textColor":"main-accent","fontSize":"small"} -->

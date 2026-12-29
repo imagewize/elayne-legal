@@ -1,10 +1,10 @@
 === Elayne Legal ===
 Contributors: Rhand
-Tags: block-patterns, full-site-editing, custom-colors, editor-style, law-firm, legal, translation-ready, wide-blocks
+Tags: block-patterns, block-styles, custom-colors, editor-style, full-site-editing, style-variations, translation-ready, wide-blocks
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GNU General Public License v3.0 (or later)
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,7 +12,7 @@ A child theme of Elayne for law firms, attorneys and notaries: a navy and gold d
 
 == Description ==
 
-Elayne Legal turns the Elayne block theme into a ready-made website for a law firm. It adds the Legal Corporate design (navy and gold, Source Serif 4 headings, Open Sans body text) as a style variation, together with the patterns to build a complete site from the Site Editor: no page builder and no build step.
+Elayne Legal turns the Elayne block theme into a ready-made website for a law firm. The Legal Corporate design (navy and gold, Source Serif 4 headings, Open Sans body text) is active as soon as you activate the theme, together with the patterns to build a complete site from the Site Editor: no page builder and no build step.
 
 **Elayne must be installed.** This is a child theme: layouts, templates and the design system come from the parent, and Elayne Legal adds the legal-specific patterns and styles on top.
 
@@ -31,7 +31,7 @@ Elayne Legal turns the Elayne block theme into a ready-made website for a law fi
 
 = Style variations =
 
-* **Legal Corporate** - navy and gold, Source Serif 4 headings and Open Sans body text, with a compact type scale
+* **Legal Corporate** (default) - navy and gold, Source Serif 4 headings and Open Sans body text, with a compact type scale
 * **Legal Blue** - a professional navy blue and gold palette
 
 Switch between them in **Appearance → Editor → Styles**.
@@ -43,23 +43,21 @@ Switch between them in **Appearance → Editor → Styles**.
 * Fonts are bundled with the theme, so no requests go to external font services
 * Translation ready (text domain `elayne-legal`)
 
-= Images and credits =
-
-The theme ships no stock photography. The patterns use solid colour blocks and SVG icons, so you add your own photos. The gavel logo is the EOS Icons `gavel` icon by SUSE, licensed under MIT, recoloured for light and dark mode.
+The theme ships no photos. The patterns use solid colour blocks and SVG icons, so you add your own.
 
 == Installation ==
 
-1. Install and activate the Elayne parent theme first.
-2. Go to Appearance > Themes > Add New > Upload Theme, choose the Elayne Legal .zip file and click Install Now. Or run `composer require imagewize/elayne-legal`.
-3. Activate **Elayne Legal**.
-4. Open Appearance > Editor > Styles and pick **Legal Corporate** or **Legal Blue**.
+1. Go to Appearance > Themes > Add New Theme and search for Elayne Legal, or upload the .zip file, and click Install. WordPress installs the Elayne parent theme for you if it is missing.
+2. Activate **Elayne Legal**, not Elayne. The Legal Corporate design applies right away.
+3. To use the other palette, open Appearance > Editor > Styles and pick **Legal Blue**.
+4. Set up the menu under Appearance > Editor > Navigation.
 5. Add a page and insert one of the Legal page patterns (Home, About, Services or Contact), then edit the text and contact details.
 
 == Frequently Asked Questions ==
 
 = Does it work without Elayne? =
 
-No. Elayne Legal is a child theme and needs Elayne installed. WordPress asks you to install the parent when it is missing.
+No. Elayne Legal is a child theme and needs Elayne installed. WordPress installs Elayne along with it when it is missing, and will not activate Elayne Legal without it.
 
 = Can I change the colours and fonts? =
 
@@ -75,6 +73,13 @@ Yes, though the sections are designed for Legal Corporate and look best with it.
 
 == Changelog ==
 
+= 1.2.0 =
+* Added: the Legal Corporate design is now the default, so it shows as soon as the theme is activated.
+* Added: license and source details for all bundled fonts and graphics.
+* Fixed: the Site Editor shows the header and footer instead of "Template part has been deleted or is unavailable".
+* Fixed: the footer shows your own site title and the current year.
+* Fixed: sample phone numbers are placeholders. Unused images are gone.
+
 = 1.1.1 =
 * CHANGED: Tested up to WordPress 7.2 (tested on 7.2-RC3 on the demo `/legal/` subsite with parent Elayne 4.15.0: Sentinel 18/18, front end and Site Editor clean). Requires at least raised to 7.1, matching Elayne 4.15.0.
 
@@ -84,3 +89,29 @@ Yes, though the sections are designed for Legal Corporate and look best with it.
 
 = 1.0.0 =
 * First release: Legal Corporate and Legal Blue style variations, two-bar header, hero with enquiry form, services ticker, filterable practice areas, departments, expertise band, offices, reviews, team, stats, contact, CTA strip, footer, and Home, About, Services and Contact page patterns.
+
+== Copyright ==
+
+Elayne Legal WordPress Theme, Copyright 2026 Jasper Frumau
+Elayne Legal is distributed under the terms of the GNU GPL v3 or later.
+
+Elayne Legal is a child theme of Elayne (https://wordpress.org/themes/elayne/), Copyright 2025 Jasper Frumau, distributed under the terms of the GNU GPL v3 or later.
+
+Elayne Legal bundles the following third-party resources:
+
+Source Serif 4 (regular and italic)
+License: SIL Open Font License 1.1, https://openfontlicense.org
+Source: https://fonts.google.com/specimen/Source+Serif+4
+
+Open Sans (regular and italic)
+License: SIL Open Font License 1.1, https://openfontlicense.org
+Source: https://fonts.google.com/specimen/Open+Sans
+
+EOS Icons gavel icon by SUSE, recoloured (assets/logos/elayne-legal-gavel-dark.svg, assets/logos/elayne-legal-gavel-light.svg)
+License: MIT, https://opensource.org/license/mit
+Source: https://eos-icons.com/
+
+Created for this theme, licensed under GNU GPL v3 or later:
+assets/images/icons/arrow-right.svg, assets/images/offices-map.svg
+
+The screenshot shows only this theme's own patterns and contains no photos.
