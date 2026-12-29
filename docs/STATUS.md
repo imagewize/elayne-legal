@@ -66,7 +66,8 @@ Tick items off here and log the time in `WORK.md` as each lands.
 
 ## Known issues and limits
 
-- Parent templates hard-code `"theme":"elayne"` on template-part blocks; the child retargets it on `render_block_data`. Re-test after every Elayne release.
+- Parent templates hard-code `"theme":"elayne"` on template-part blocks; the child retargets it on `render_block_data` (front end) and, since 1.2.0, in the parent's template patterns and files (Site Editor). Re-test after every Elayne release.
+- `theme.json` repeats `styles/legal-corporate.json` plus the parent's remaining preset slugs. Change both together.
 - Fonts: Source Serif 4 is the latin subset only; other scripts fall back to Georgia.
 - `plumbing-hero` (parent) fails editor validation (inline `margin-top:0`). Unrelated to this theme.
 - Compliance check: `composer check` runs `pt-cli check` here (pt-cli ^2.6, includes the `image-height-auto` rule from #16) and passes all patterns.

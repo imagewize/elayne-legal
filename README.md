@@ -46,7 +46,7 @@ Requires WordPress 7.0+, PHP 8.0+ and the Elayne parent theme.
 ## Notes
 
 - Pattern slugs stay `elayne/legal-*`, so the patterns are drop-in replacements for the ones still bundled in the parent. The child's patterns win while both exist. Strings use the `elayne-legal` text domain.
-- Images shared across verticals (avatars, icons) are loaded from the parent; legal-only images live in `patterns/images/legal/`.
+- Images shared across verticals (avatars, icons) are loaded from the parent; legal-only graphics live in `assets/images/`.
 - Photos are not bundled. Add your own, for example as the background of the expertise band or the team portraits.
 - Development: `composer check` runs the Elayne pattern compliance checker; see `CLAUDE.md` for the sentinel editor validation.
 - Prototypes for new designs live in the private `elayne-content` repo.

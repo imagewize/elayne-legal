@@ -156,3 +156,54 @@ function retarget_template_parts( $parsed_block ) {
 	return $parsed_block;
 }
 add_filter( 'render_block_data', __NAMESPACE__ . '\\retarget_template_parts' );
+
+/**
+ * Drop the parent's theme attribute from its template patterns in the editor.
+ *
+ * The render-time rewrite above does not reach the Site Editor, which loads
+ * template parts over REST by theme and slug. With `"theme":"elayne"` it asks
+ * for `elayne//header`, which does not exist under a child theme, and shows the
+ * header and footer as unavailable. Without the attribute it uses the active theme.
+ */
+function retarget_template_parts_in_patterns() {
+	$registry = \WP_Block_Patterns_Registry::get_instance();
+	$needle   = '"theme":"' . get_template() . '"';
+
+	foreach ( $registry->get_all_registered() as $pattern ) {
+		if ( 0 !== strpos( $pattern['name'], 'elayne/template-' ) || false === strpos( $pattern['content'], $needle ) ) {
+			continue;
+		}
+
+		$name               = $pattern['name'];
+		$pattern['content'] = str_replace( array( ',' . $needle, $needle . ',' ), '', $pattern['content'] );
+		unset( $pattern['name'], $pattern['filePath'] );
+
+		$registry->unregister( $name );
+		$registry->register( $name, $pattern );
+	}
+}
+add_action( 'rest_api_init', __NAMESPACE__ . '\retarget_template_parts_in_patterns' );
+
+/**
+ * Drop the parent's theme attribute from its template files in the editor.
+ *
+ * Same reason as above, for the parent templates that hold template parts
+ * directly (the WooCommerce ones). Templates saved by the user are left alone.
+ *
+ * @param \WP_Block_Template|\WP_Block_Template[]|null $templates One template or a list.
+ * @return \WP_Block_Template|\WP_Block_Template[]|null Same value, retargeted.
+ */
+function retarget_template_parts_in_templates( $templates ) {
+	$needle = '"theme":"' . get_template() . '"';
+
+	foreach ( is_array( $templates ) ? $templates : array( $templates ) as $template ) {
+		if ( $template instanceof \WP_Block_Template && 'theme' === $template->source ) {
+			$template->content = str_replace( $needle, '"theme":"' . get_stylesheet() . '"', $template->content );
+		}
+	}
+
+	return $templates;
+}
+add_filter( 'get_block_templates', __NAMESPACE__ . '\retarget_template_parts_in_templates' );
+add_filter( 'get_block_template', __NAMESPACE__ . '\retarget_template_parts_in_templates' );
+add_filter( 'get_block_file_template', __NAMESPACE__ . '\retarget_template_parts_in_templates' );
